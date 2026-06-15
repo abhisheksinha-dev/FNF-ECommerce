@@ -11,19 +11,23 @@ import com.fnf.enums.RoleType;
 import com.fnf.exception.ApplicationException;
 import com.fnf.repository.auth.RoleRepository;
 import com.fnf.repository.auth.UserRepository;
+import com.fnf.security.jwt.JwtService;
 import com.fnf.service.contract.auth.AuthService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     @Override
     public ApiResponse<AuthResponseDto> register(RegisterRequestDto requestDto) {
@@ -89,7 +93,15 @@ public class AuthServiceImpl implements AuthService {
             throw invalidCredentialsException();
         }
 
+        String accessToken = jwtService.generateAccessToken(user);
+        log.info("access token {}", accessToken);
+        String refreshToken = jwtService.generateRefreshToken(user);
+        log.info("refresh token {}", refreshToken);
+
         AuthResponseDto response = AuthResponseDto.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .tokenType("Bearer")
                 .role(user.getRole().getName().name())
                 .build();
 
