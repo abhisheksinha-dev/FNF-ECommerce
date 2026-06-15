@@ -1,0 +1,11 @@
+package com.fnf.enums;
+
+public enum ErrorCode {
+    RESOURCE_NOT_FOUND,
+    DUPLICATE_RESOURCE,
+    VALIDATION_FAILED,
+    BUSINESS_RULE_VIOLATION,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    INTERNAL_SERVER_ERROR
+}
