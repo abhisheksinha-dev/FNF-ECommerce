@@ -2,12 +2,14 @@ package com.fnf.entity.auth;
 
 import com.fnf.entity.common.BaseEntity;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 @Entity
+@Builder
 @Table(name = "users")
 public class User extends BaseEntity {
 
