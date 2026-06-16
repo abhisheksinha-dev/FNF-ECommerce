@@ -3,12 +3,14 @@ package com.fnf.entity.catalog;
 import com.fnf.entity.common.BaseEntity;
 import com.fnf.enums.UnitType;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Getter
 @Setter
 @Table(name = "products")
