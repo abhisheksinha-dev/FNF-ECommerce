@@ -99,14 +99,21 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public ApiResponse<CategoryResponseDto> updateCategory(UUID id, CategoryRequestDto request) {
-        Category category = categoryRepository.findById(id)
+        Category category = categoryRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new ApplicationException(
                         ErrorCode.RESOURCE_NOT_FOUND,
                         HttpStatus.NOT_FOUND,
                         "Category not found"
                 ));
 
-        if (StringUtils.hasText(request.getName())) {
+        if (StringUtils.hasText(request.getName()) && !category.getName().equalsIgnoreCase(request.getName())) {
+            if (categoryRepository.existsByName(request.getName())) {
+                throw new ApplicationException(
+                        ErrorCode.DUPLICATE_RESOURCE,
+                        HttpStatus.CONFLICT,
+                        "Category name already exists"
+                );
+            }
             category.setName(request.getName());
         }
         if (StringUtils.hasText(request.getSlug())) {
@@ -133,17 +140,15 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public ApiResponse<Void> deleteCategory(UUID id) {
-        Category category = categoryRepository.findById(id)
+        Category category = categoryRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new ApplicationException(
                         ErrorCode.RESOURCE_NOT_FOUND,
                         HttpStatus.NOT_FOUND,
                         "Category not found"
                 ));
 
-        if (category.getIsActive()) {
-            category.setIsActive(false);
-            category.setIsDeleted(true);
-        }
+        category.setIsActive(false);
+        category.setIsDeleted(true);
 
         categoryRepository.save(category);
         return new ApiResponse<>(HttpStatus.OK, "Category deleted successfully", null);

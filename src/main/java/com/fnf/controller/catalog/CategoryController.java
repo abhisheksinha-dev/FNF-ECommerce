@@ -37,14 +37,14 @@ public class CategoryController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    ApiResponse<CategoryResponseDto> getCategoryById(@PathVariable UUID id) {
+    public ApiResponse<CategoryResponseDto> getCategoryById(@PathVariable UUID id) {
         return categoryService.getCategoryById(id);
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.OK)
-    ApiResponse<CategoryResponseDto> updateCategory(
+    public ApiResponse<CategoryResponseDto> updateCategory(
             @PathVariable UUID id, @RequestBody @Valid CategoryRequestDto request
     ) {
         return categoryService.updateCategory(id, request);
@@ -53,7 +53,7 @@ public class CategoryController {
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.OK)
-    ApiResponse<Void> deleteCategory(@PathVariable UUID id) {
+    public ApiResponse<Void> deleteCategory(@PathVariable UUID id) {
         return categoryService.deleteCategory(id);
     }
 }
